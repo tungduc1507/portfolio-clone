@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Alex Tran | Senior Product Designer</title>
+  <meta name="description" content="I design booking flows and build prototypes you can actually use. Selected work on AI assistants, travel search, security tools and independent projects." />
+  <meta name="theme-color" content="#0F1111" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alex Tran | Senior Product Designer" />
+  <meta property="og:description" content="Selected work on AI assistants, travel search, security tools and independent projects." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/TikTokSans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/GeistMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/DepartureMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body class="is-locked">
+  <!-- Entry gate: unlocks audio on the first gesture -->
+  <div class="entry-loader" id="entry">
+    <div class="ai-loader">
+      <div class="ai-loader-stage" id="entry-stage">
+        <span class="ai-loader-word" id="entry-word" aria-hidden="true"></span>
+        <div class="ai-loader-ring"></div>
+      </div>
+    </div>
+    <button type="button" class="entry-loader-enter" aria-label="Enter the site"></button>
+  </div>
+
+  <!-- Silk background (hero) -->
+  <div class="bg-stage" aria-hidden="true"><canvas id="silk"></canvas></div>
+
+  <!-- Guide grid -->
+  <div class="guide" aria-hidden="true"><svg id="guide-svg" class="guide-svg"></svg></div>
+
+  <header class="chrome" id="chrome">
+    <div class="chrome-top">
+      <a class="home-link" href="./" aria-label="Alex Tran, home"><span class="signature" id="signature"></span></a>
+      <nav class="chrome-nav" aria-label="Primary">
+        <a class="dotted" href="#selected-work" data-scramble>Work</a>
+        <button type="button" class="dotted" data-goto="contact" data-scramble>Contact</button>
+        <span class="chrome-icon-reveal"><button type="button" class="sound-toggle" aria-pressed="true" aria-label="Turn sound off" title="Sound on"></button></span>
+      </nav>
+      <div class="chrome-mobile">
+        <span class="chrome-icon-reveal"><button type="button" class="sound-toggle" aria-pressed="true" aria-label="Turn sound off" title="Sound on"></button></span>
+        <button type="button" class="burger" aria-label="Open navigation" aria-expanded="false"><i></i><i></i><i></i><i></i></button>
+      </div>
+    </div>
+    <div class="chrome-bottom">
+      <span class="chrome-where" id="chrome-where" data-scramble></span>
+      <button type="button" class="chrome-scroll" data-goto="selected-work">
+        <span data-scramble>Scroll for work</span>
+        <svg class="scroll-arrow" width="11" height="16" viewBox="0 0 14 24" aria-hidden="true"><g class="scroll-arrow-glyph" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 2v18"/><path d="M1.5 14.5 7 20l5.5-5.5"/></g></svg>
+      </button>
+      <span class="chrome-now" id="chrome-now" data-scramble></span>
+    </div>
+    <div class="scroll-ind" id="scroll-ind" aria-hidden="true"><i></i></div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav>
+      <a href="#selected-work" data-close>Work</a>
+      <a href="#about" data-close>About</a>
+      <a href="#contact" data-close>Contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="hero" data-home-hero>
+      <div class="hero-tama is-waiting" id="hero-tama">
+        <canvas id="tama" tabindex="0" aria-label="3D pocket pet. Drag to rotate, and press the three buttons on it."></canvas>
+      </div>
+      <div class="hgt hgt-i" id="hgt"></div>
+    </section>
+
+    <section id="selected-work" class="wr" aria-label="Selected work"></section>
+    <section class="mobile-work" aria-label="Selected work" id="mobile-work"></section>
+
+    <section id="about" class="about-tl" aria-label="About"></section>
+    <section class="about-tl-list" aria-label="About" id="about-list"></section>
+
+    <footer id="contact" class="ct-footer" aria-label="Contact"></footer>
+    <footer class="mobile-contact" id="mobile-contact" aria-label="Contact"></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

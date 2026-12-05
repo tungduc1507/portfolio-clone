@@ -1,0 +1,79 @@
+/* ============ Case study ============ */
+.case-page { background: var(--surface-canvas); }
+.cs-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; font-family: var(--font-mono-2); text-transform: uppercase; font-size: 14px; line-height: 22px; background: linear-gradient(#0f1111, #0f1111e6 70%, #0f111100); }
+@media (width >= 1024px) { .cs-bar { padding: 28px 56px; font-size: 16px; line-height: 24px; } }
+.cs-toc-btn { position: relative; display: inline-flex; gap: 12px; padding: 8px; text-transform: uppercase; color: var(--label-2); margin-left: auto; }
+.cs-toc-btn::before { content: ""; position: absolute; inset: 0; border: 2px dotted transparent; transition: border-color .2s; }
+.cs-toc-btn:hover::before, .cs-toc-btn[aria-expanded=true]::before { border-color: var(--label-1); }
+.cs-toc-current { color: var(--label-1); max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-toc { position: fixed; z-index: 49; top: 72px; right: 16px; width: min(420px, calc(100vw - 32px)); max-height: calc(100svh - 96px); overflow: auto; background: var(--surface-elevated); border: 1px solid var(--hairline-strong); padding: 16px; font-family: var(--font-mono-2); text-transform: uppercase; font-size: 14px; line-height: 22px; }
+@media (width >= 1024px) { .cs-toc { top: 92px; right: 56px; } }
+.cs-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cs-toc ol ol { padding-left: 28px; }
+.cs-toc a { display: flex; gap: 12px; padding: 6px 8px; color: var(--label-2); }
+.cs-toc a:hover, .cs-toc a[aria-current] { color: var(--label-1); background: #ffffff0d; }
+.cs-progress { position: fixed; z-index: 50; right: 16px; bottom: 16px; font-family: var(--font-mono-2); font-size: 14px; color: var(--label-2); font-variant-numeric: tabular-nums; }
+@media (width >= 1024px) { .cs-progress { right: 56px; bottom: 28px; font-size: 16px; } }
+
+.cs-wrap { padding: 0 16px; }
+@media (width >= 1024px) { .cs-wrap { padding: 0 56px; } }
+.cs-head { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 120px; padding-bottom: 40px; }
+.cs-context { font-family: var(--font-mono-2); text-transform: uppercase; color: var(--label-2); font-size: 14px; line-height: 20px; display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.cs-context i { width: 18px; height: 18px; border-radius: 4px; background: var(--accent); display: inline-block; }
+@media (width >= 1024px) { .cs-context { font-size: 16px; line-height: 24px; } }
+.cs-title { font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; line-height: .82; margin: 0; }
+.cs-title > span { display: block; white-space: nowrap; letter-spacing: -.02em; font-size: 100px; }
+.cs-scroll { margin-top: 28px; font-family: var(--font-mono-2); text-transform: uppercase; color: var(--label-2); display: inline-flex; gap: 8px; align-items: center; font-size: 14px; }
+.cs-hero { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-elevated); }
+.cs-hero img { width: 100%; height: 100%; object-fit: cover; }
+@media (width <= 767px) { .cs-hero { aspect-ratio: 4 / 3; } }
+
+.cs-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; padding: 40px 0; border-bottom: 1px solid var(--hairline-strong); font-family: var(--font-mono-2); text-transform: uppercase; font-size: 14px; line-height: 20px; }
+.cs-meta dt { color: var(--label-3); margin-bottom: 6px; }
+.cs-meta dd { color: var(--label-1); }
+@media (width >= 1024px) { .cs-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); font-size: 16px; line-height: 24px; padding: 56px 0; } }
+
+.cs-section { padding: 72px 0; border-bottom: 1px solid var(--hairline); display: grid; gap: 24px; }
+@media (width >= 1024px) { .cs-section { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 120px 0; } .cs-section > .cs-label { grid-column: 1; } .cs-section > .cs-body { grid-column: 2 / 4; } }
+.cs-label { font-family: var(--font-mono-2); text-transform: uppercase; color: var(--label-2); font-size: 14px; line-height: 20px; position: sticky; top: 100px; align-self: start; }
+@media (width >= 1024px) { .cs-label { font-size: 16px; line-height: 24px; } }
+.cs-body h2 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -.025em; font-size: clamp(30px, 3.2vw, 56px); line-height: 1; margin: 0 0 28px; text-wrap: balance; }
+.cs-body h3 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -.02em; font-size: clamp(22px, 1.8vw, 30px); line-height: 1.1; margin: 48px 0 16px; }
+.cs-body p { font-family: var(--font-sans); font-size: clamp(17px, 1.2vw, 21px); line-height: 1.55; max-width: 64ch; color: var(--label-1); margin: 0 0 18px; text-wrap: pretty; }
+.cs-body p.cs-muted { color: var(--label-2); }
+.cs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 32px 0; }
+.cs-stat { border-top: 1px solid var(--hairline-strong); padding-top: 14px; }
+.cs-stat b { display: block; font-family: var(--font-sans); font-size: clamp(40px, 4vw, 72px); line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.cs-stat span { font-family: var(--font-mono-2); text-transform: uppercase; color: var(--label-2); font-size: 13px; line-height: 20px; }
+.cs-figure { margin: 32px 0; }
+.cs-figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--surface-elevated); }
+.cs-figure figcaption { font-family: var(--font-mono-2); text-transform: uppercase; color: var(--label-2); font-size: 13px; line-height: 20px; margin-top: 12px; }
+.cs-callout { background: var(--surface-elevated); border: 1px solid var(--hairline-strong); padding: 24px; margin: 32px 0; max-width: 64ch; }
+.cs-callout p:last-child { margin-bottom: 0; }
+.cs-callout .cs-k { font-family: var(--font-mono-2); text-transform: uppercase; color: #f7b733; font-size: 13px; margin-bottom: 10px; display: block; }
+
+.cs-ba { position: relative; aspect-ratio: 16 / 10; overflow: hidden; margin: 32px 0; user-select: none; touch-action: pan-y; background: var(--surface-elevated); }
+.cs-ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cs-ba .cs-ba-after { clip-path: inset(0 0 0 var(--x, 50%)); }
+.cs-ba .cs-ba-after img { filter: hue-rotate(160deg) saturate(1.2); }
+.cs-ba-handle { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; background: #fff; transform: translateX(-1px); }
+.cs-ba-handle::after { content: "↔"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-family: var(--font-mono-2); }
+.cs-ba input { position: absolute; inset: 0; opacity: 0; cursor: ew-resize; width: 100%; }
+.cs-ba-tag { position: absolute; top: 12px; font-family: var(--font-mono-2); text-transform: uppercase; font-size: 12px; background: #000a; padding: 4px 8px; }
+
+.cs-more { padding: 96px 0 48px; }
+.cs-sign { font-family: var(--font-mono-2); text-transform: uppercase; font-size: 14px; line-height: 20px; margin-bottom: 32px; }
+.cs-sign span { color: var(--label-2); }
+.cs-cards { display: grid; gap: 16px; }
+@media (width >= 768px) { .cs-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.cs-card { display: block; }
+.cs-card .cs-card-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-elevated); }
+.cs-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-expo); }
+.cs-card:hover img { transform: scale(1.03); }
+.cs-card p { font-family: var(--font-mono-2); text-transform: uppercase; font-size: 14px; line-height: 20px; padding-top: 12px; display: flex; justify-content: space-between; gap: 12px; }
+.cs-touch { padding: 96px 0 max(48px, env(safe-area-inset-bottom)); border-top: 1px solid var(--hairline-strong); }
+.cs-touch h2 { font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; font-variation-settings: "wght" 700, "wdth" 120; letter-spacing: -.02em; font-size: clamp(56px, 11vw, 200px); line-height: .82; margin: 0 0 32px; }
+.cs-touch nav { display: flex; flex-wrap: wrap; gap: 12px 40px; font-family: var(--font-mono-2); text-transform: uppercase; font-size: 16px; line-height: 24px; }
+.cs-touch nav a { position: relative; }
+.cs-touch nav a::before { content: ""; position: absolute; inset: -8px; border: 2px dotted transparent; transition: border-color .2s; }
+.cs-touch nav a:hover::before { border-color: var(--label-1); }
