@@ -3,6 +3,7 @@ import { person, projects, about, timeline } from './data.js';
 import { play, unlock, isOn, setOn, onChange, finePointer } from './sound.js';
 import { scramble, prime, autoScramble, sizeRange, applyFit, METRICS, fontsReady, reduced } from './text.js';
 import { initSilk } from './silk.js';
+import { initCovers } from './covers.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -357,13 +358,13 @@ async function boot() {
   const sigT = await buildSignature();
   await fontsReady();
   fitHero(); drawGuide();
-  $$('.wr-cover').forEach(pixelReveal);
   prime($('#chrome-where')); prime($('#chrome-now'));
   $$('.chrome [data-scramble]').forEach(prime);
 
   // Lenis smooth scroll
   const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
   window.__lenis = lenis;
+  if (!initCovers($$('.wr-frame'), { getVelocity: () => lenis.velocity })) $$('.wr-cover').forEach(pixelReveal);
   lenis.stop();
   const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
